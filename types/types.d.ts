@@ -177,13 +177,21 @@ interface ApiColReorderMethods<T> extends Omit<Api<T>, 'order'> {
      */
     reset(): Api<T>;
     /**
-     * Convert one or more column indexes to and from current and original indexes
+     * Convert one a index to and from current and original index
      *
-     * @param idx The index, or array of indexes to transpose.
+     * @param idx The index to transpose.
      * @param direction Set what transposition is required.
-     * @returns The transpose values
+     * @returns The transposed value
      */
-    transpose(idx: number | number[], direction?: 'toCurrent' | 'toOriginal' | 'fromOriginal' | 'fromCurrent'): Array<number>;
+    transpose(idx: number, direction?: 'toCurrent' | 'toOriginal' | 'fromOriginal' | 'fromCurrent'): number;
+    /**
+     * Convert multiple column indexes to and from current and original indexes
+     *
+     * @param idx The array of indexes to transpose.
+     * @param direction Set what transposition is required.
+     * @returns The transposed values
+     */
+    transpose(idx: number[], direction?: 'toCurrent' | 'toOriginal' | 'fromOriginal' | 'fromCurrent'): number[];
 }
 interface IDropZone {
     colIdx: number;
